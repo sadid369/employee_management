@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>View Employees Data</title>
+  </head>
+  <body>
+    {% comment %}from django.db import models
+
+    # Create your models here. class Employee(models.Model): name = models.CharField(max_length=100, null=True, blank=True) designation = models.CharField(max_length=100, null=True, blank=True) joining_date = models.DateField(null=True, blank=True) basic_salary = models.DecimalField(max_digits=10, decimal_places=2, null=True, blank=True) house_rent_allowance = models.DecimalField(max_digits=10, decimal_places=2, null=True, blank=True) hra_percentage = models.DecimalField(max_digits=5, decimal_places=2, null=True, blank=True, default=20.00) dearness_allowance = models.DecimalField(max_digits=10, decimal_places=2, null=True, blank=True) da_percentage = models.DecimalField(max_digits=5, decimal_places=2, null=True, blank=True, default=10.00) travel_allowance = models.DecimalField(max_digits=10, decimal_places=2, null=True, blank=True) ta_percentage = models.DecimalField(max_digits=5, decimal_places=2, null=True, blank=True, default=5.00) overtime_allowance = models.DecimalField(max_digits=10, decimal_places=2, null=True, blank=True) gross_salary = models.DecimalField(max_digits=10, decimal_places=2, null=True, blank=True){% endcomment %}
+    <h1>View Employees Data</h1>
+    <a href="{% url 'employee_create' %}">Create New Employee</a>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Designation</th>
+          <th>Joining Date</th>
+          <th>Basic Salary</th>
+          <th>House Rent Allowance</th>
+          <th>Dearness Allowance</th>
+          <th>Travel Allowance</th>
+          <th>Overtime Allowance</th>
+          <th>Gross Salary</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for employee in employees %}
+          <tr>
+            <td>{{ employee.name }}</td>
+            <td>{{ employee.designation }}</td>
+            <td>{{ employee.joining_date }}</td>
+            <td>{{ employee.basic_salary }}</td>
+            <td>{{ employee.house_rent_allowance }}</td>
+            <td>{{ employee.dearness_allowance }}</td>
+            <td>{{ employee.travel_allowance }}</td>
+            <td>{{ employee.overtime_allowance }}</td>
+            <td>{{ employee.gross_salary }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </body>
+</html>
